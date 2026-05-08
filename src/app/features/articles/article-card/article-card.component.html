@@ -1,0 +1,17 @@
+<div class="article-card">
+  <div class="card-header">
+    <h3 class="title">{{ article.title }}</h3>
+    <div class="meta">
+      <span>By <strong>{{ article.authorName }}</strong></span>
+      <span class="dot">·</span>
+      <span>{{ article.createdAt | date:'MMM d, yyyy' }}</span>
+    </div>
+  </div>
+  <p class="content-preview">{{ article.content | slice:0:200 }}{{ article.content.length > 200 ? '...' : '' }}</p>
+  <div class="card-footer" *ngIf="isOwner">
+    <button class="btn btn-sm btn-outline" (click)="onEdit()">Edit</button>
+    <button class="btn btn-sm btn-danger" (click)="onDelete()" [disabled]="deleting">
+      {{ deleting ? 'Deleting...' : 'Delete' }}
+    </button>
+  </div>
+</div>
